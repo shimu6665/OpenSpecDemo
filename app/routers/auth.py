@@ -1,4 +1,5 @@
 import sqlite3
+from typing import cast
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -21,8 +22,8 @@ def register(payload: RegisterRequest) -> UserResponse:
         conn.commit()
     except sqlite3.IntegrityError:
         conn.rollback()
-        raise HTTPException(status_code=409, detail="用户名已存在")
-    return UserResponse(id=cursor.lastrowid, username=payload.username)
+        raise HTTPException(status_code=409, detail="用户名已存在") from None
+    return UserResponse(id=cast(int, cursor.lastrowid), username=payload.username)
 
 
 @router.post("/login", response_model=TokenResponse)

@@ -1,6 +1,7 @@
 """中文情感分析：基于词典与规则，仅使用标准库。"""
 
 from dataclasses import dataclass
+from typing import Literal
 
 POSITIVE_WORDS = (
     "好用", "很好", "不错", "满意", "喜欢", "开心", "高兴", "愉快", "幸福", "舒服",
@@ -23,7 +24,9 @@ NEGATIVE_WORDS = (
 )
 
 NEGATION_WORDS = ("不", "没", "没有", "别", "无", "未", "毫无", "并不")
-STRONG_DEGREE_WORDS = ("非常", "极其", "特别", "十分", "太", "很", "真的", "超级", "最", "绝对", "格外")
+STRONG_DEGREE_WORDS = (
+    "非常", "极其", "特别", "十分", "太", "很", "真的", "超级", "最", "绝对", "格外",
+)
 WEAK_DEGREE_WORDS = ("有点", "有些", "稍微", "稍稍", "略", "一点")
 
 BASE_WEIGHT = 1.0
@@ -53,7 +56,7 @@ class Hit:
 
 @dataclass(frozen=True)
 class SentimentResult:
-    label: str
+    label: Literal["positive", "negative", "neutral"]
     score: float
 
 
@@ -97,5 +100,5 @@ def analyze(text: str) -> SentimentResult:
         return SentimentResult("neutral", 0.0)
 
     score = round(max(-1.0, min(1.0, normalized)), 2)
-    label = "positive" if score > 0 else "negative"
+    label: Literal["positive", "negative"] = "positive" if score > 0 else "negative"
     return SentimentResult(label, score)

@@ -1,8 +1,7 @@
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
-
 from app.security import (
     JWT_ALGORITHM,
     TOKEN_TTL,
@@ -41,7 +40,7 @@ def test_token_roundtrip():
 
 def test_expired_token_rejected():
     expired = jwt.encode(
-        {"sub": "42", "exp": datetime.now(timezone.utc) - timedelta(seconds=1)},
+        {"sub": "42", "exp": datetime.now(UTC) - timedelta(seconds=1)},
         TEST_SECRET,
         algorithm=JWT_ALGORITHM,
     )

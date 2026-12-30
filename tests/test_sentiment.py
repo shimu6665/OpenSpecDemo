@@ -1,7 +1,6 @@
-from fastapi.testclient import TestClient
-
 from app.main import app
-from app.sentiment import POSITIVE_WORDS, NEGATIVE_WORDS, analyze, find_hits
+from app.sentiment import NEGATIVE_WORDS, POSITIVE_WORDS, analyze, find_hits
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 

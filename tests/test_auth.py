@@ -1,13 +1,12 @@
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
-from fastapi.testclient import TestClient
-
 from app.db import get_connection, init_db
 from app.main import app
 from app.security import JWT_ALGORITHM
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
@@ -126,7 +125,7 @@ def test_me_with_forged_token():
 
 def test_me_with_expired_token():
     expired = jwt.encode(
-        {"sub": "1", "exp": datetime.now(timezone.utc) - timedelta(seconds=1)},
+        {"sub": "1", "exp": datetime.now(UTC) - timedelta(seconds=1)},
         os.environ["JWT_SECRET"],
         algorithm=JWT_ALGORITHM,
     )

@@ -5,7 +5,7 @@ import hmac
 import logging
 import os
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 
@@ -52,7 +52,7 @@ def verify_password(password: str, stored: str) -> bool:
 
 
 def create_access_token(user_id: int) -> tuple[str, int]:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {"sub": str(user_id), "iat": now, "exp": now + TOKEN_TTL}
     token = jwt.encode(payload, _secret(), algorithm=JWT_ALGORITHM)
     return token, int(TOKEN_TTL.total_seconds())

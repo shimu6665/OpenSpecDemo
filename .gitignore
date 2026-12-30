@@ -10,3 +10,11 @@ __pycache__/
 .trae-html-share-packages/
 .agents/
 .screenshots/
+
+# 工具缓存与覆盖率产物
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
