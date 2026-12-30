@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+.env
+
+# Trae / IDE 与预览产物，不纳入版本库
+.trae/
+.trae-html-share-packages/
+.agents/
+.screenshots/

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 - OpenSpec Demo</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="page-title">登录</h1>
+      <p class="page-subtitle">使用已注册的用户名与密码登录，成功后进入个人信息页。</p>
+
+      <div id="form-message" class="msg" role="status" aria-live="polite"></div>
+
+      <form id="login-form" class="card" novalidate>
+        <div class="field">
+          <label for="username">用户名</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">密码</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="actions">
+          <button id="submit-button" class="btn" type="submit">登录</button>
+          <a href="./register.html">还没有账号？去注册</a>
+        </div>
+      </form>
+    </main>
+    <footer class="page-footer">演示用途，请勿用于生产环境。</footer>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/login.js"></script>
+  </body>
+</html>

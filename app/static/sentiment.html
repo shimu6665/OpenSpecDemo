@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>情感分析 - OpenSpec Demo</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="page-title">情感分析</h1>
+      <p class="page-subtitle">提交一段中文文本，查看它是正面、负面还是中性。无需登录。</p>
+
+      <div id="form-message" class="msg" role="status" aria-live="polite"></div>
+
+      <form id="sentiment-form" class="card" novalidate>
+        <div class="field">
+          <label for="text">待分析文本</label>
+          <textarea id="text" name="text" placeholder="例如：这个产品非常好用，我很喜欢"></textarea>
+          <p class="hint"><span id="text-counter">0</span> / 2000 个字符</p>
+        </div>
+
+        <div class="actions">
+          <button id="submit-button" class="btn" type="submit">开始分析</button>
+          <a href="./index.html">返回首页</a>
+        </div>
+
+        <div id="result" class="result">
+          <div id="result-label" class="result-label">-</div>
+          <div id="result-score" class="result-score">分值：-</div>
+        </div>
+      </form>
+    </main>
+    <footer class="page-footer">演示用途，请勿用于生产环境。</footer>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/sentiment.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>个人信息 - OpenSpec Demo</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="page-title">个人信息</h1>
+      <p class="page-subtitle">凭已保存的访问令牌向接口查询当前登录用户。</p>
+
+      <div id="form-message" class="msg" role="status" aria-live="polite"></div>
+
+      <section id="profile" class="card" hidden>
+        <dl class="kv">
+          <div>
+            <dt>用户标识</dt>
+            <dd id="profile-id">-</dd>
+          </div>
+          <div>
+            <dt>用户名</dt>
+            <dd id="profile-username">-</dd>
+          </div>
+        </dl>
+        <div class="actions">
+          <button id="logout-button" class="btn btn-secondary" type="button">
+            退出登录
+          </button>
+          <a href="./sentiment.html">去做情感分析</a>
+        </div>
+      </section>
+    </main>
+    <footer class="page-footer">演示用途，请勿用于生产环境。</footer>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/me.js"></script>
+  </body>
+</html>
